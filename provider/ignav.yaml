@@ -1,0 +1,19 @@
+identity:
+  author: gusgordon
+  name: ignav_flights
+  label: {en_US: Ignav Flights}
+  description: {en_US: Compare fares and get checkout links.}
+  icon: icon.svg
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label: {en_US: Ignav API key}
+    help: {en_US: Saving credentials runs one metered airport lookup.}
+    url: https://ignav.com/dashboard
+tools:
+  - tools/search.yaml
+  - tools/links.yaml
+extra:
+  python:
+    source: provider/flights.py

@@ -1,0 +1,18 @@
+identity:
+  name: get_booking_links
+  author: gusgordon
+  label: {en_US: Get booking links}
+description:
+  human: {en_US: Find seller links for a selected flight.}
+  llm: After the traveler chooses an itinerary with an ignav_id, fetch checkout links. A split purchase needs one link per group. Show whether each link opens an exact flight or search results when known. No reservation is made.
+parameters:
+  - name: ignav_id
+    type: string
+    required: true
+    label: {en_US: Itinerary ID}
+    human_description: {en_US: Use the selected itinerary's ignav_id.}
+    llm_description: Exact ignav_id from the selected search result.
+    form: llm
+extra:
+  python:
+    source: tools/links.py

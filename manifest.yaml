@@ -1,0 +1,28 @@
+version: 0.1.0
+type: plugin
+author: gusgordon
+repo: https://github.com/gusgordon/ignav_flights
+contact: gus@ignav.com
+network:
+  domains: [ignav.com]
+name: ignav_flights
+label:
+  en_US: Ignav Flights
+description:
+  en_US: Search one-way or return fares and get checkout links for a selected itinerary.
+icon: icon.svg
+tags: [travel, search]
+resource:
+  memory: 268435456
+  permission: {}
+plugins:
+  tools: [provider/ignav.yaml]
+meta:
+  version: 0.0.1
+  arch: [amd64, arm64]
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+created_at: 2026-12-18T13:12:01-08:00
+privacy: PRIVACY.md

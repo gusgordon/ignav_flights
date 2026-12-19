@@ -1,0 +1,39 @@
+identity:
+  name: search_flights
+  author: gusgordon
+  label: {en_US: Search flights}
+description:
+  human: {en_US: Get up to five one-way or return itineraries for one adult.}
+  llm: For fixed dates and one adult, search fares in the US market. Returns the first five matches at most. Show the total and price status. Ask the traveler to choose before requesting checkout links.
+parameters:
+  - name: origin
+    type: string
+    required: true
+    label: {en_US: Origin}
+    human_description: {en_US: Departure airport or metro IATA code}
+    llm_description: Three-letter departure airport or metro IATA code.
+    form: llm
+  - name: destination
+    type: string
+    required: true
+    label: {en_US: Destination}
+    human_description: {en_US: Arrival airport or metro IATA code}
+    llm_description: Three-letter arrival airport or metro IATA code.
+    form: llm
+  - name: departure_date
+    type: string
+    required: true
+    label: {en_US: Departure date}
+    human_description: {en_US: YYYY-MM-DD}
+    llm_description: Outbound departure date in YYYY-MM-DD format.
+    form: llm
+  - name: return_date
+    type: string
+    required: false
+    label: {en_US: Return date}
+    human_description: {en_US: Optional YYYY-MM-DD}
+    llm_description: Return departure date in YYYY-MM-DD format. Omit for one way.
+    form: llm
+extra:
+  python:
+    source: tools/search.py
